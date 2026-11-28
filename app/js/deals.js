@@ -1,5 +1,7 @@
 // The deals shown on PRICE CHECK. Each link was read from a published roundup (The Shortcut, Redmond Pie) in this
-// session and spot-checked with curl: every one lands on the store named here. Nothing is invented.
+// session, then resolved with curl -sIL to the stores' own product pages: every final URL below is on the domain of
+// the store named on its card, and a link with no such destination would have been dropped. Nothing is invented.
+// Walmart answers bot requests with its /blocked page, so the product address Walmart encodes there is used.
 //
 // checkedAt is the UTC moment these rows were written (2026-11-28), not a claim that the price was re-read after it.
 // Prices and "usual" prices are the roundups' own figures.
@@ -20,7 +22,7 @@ export const deals = [
     verdict: 'All-time low',
     evidence: 'Same $149 at Amazon, Best Buy and Walmart — the floor everywhere',
     source: 'The Shortcut',
-    url: 'https://mttswdr.co/target-airpods-pro-3-deal',
+    url: 'https://www.target.com/p/ap2022-true-wireless-bluetooth-headphones/-/A-85978609?nrtv_cid=mzcu1zpu52lc6&clkid=dacef76fNeb6f11f1b595677121f70068&cpng=PTID3&TCID=AFL-dacef76fNeb6f11f1b595677121f70068-376373&afsrc=1&lnm=201333&afid=Howl&ref=tgt_adv_xasd0002',
     checkedAt: CHECKED_AT,
   },
   {
@@ -44,7 +46,7 @@ export const deals = [
     verdict: 'All-time low',
     evidence: '$229 off; two roundups call it the headphone deal of the sale',
     source: 'The Shortcut',
-    url: 'https://bestbuycreators.7tiv.net/c/3094630/2186093/28102?u=https%3A%2F%2Fwww.bestbuy.com%2Fsite%2F6505727.p%3FskuId%3D6505727',
+    url: 'https://www.bestbuy.com/site/6505727.p?skuId=6505727&irgwc=1&afsrc=1&irclickid=VduweWXNKxyZUlqSvzQWh3qMUkrR1SQ9i1yMzE0&ref=388&loc=The%20Shortcut%20LLC%20%28Matt%20Swider%29&mpid=3094630&acampid=',
     checkedAt: CHECKED_AT,
   },
   {
@@ -56,7 +58,7 @@ export const deals = [
     verdict: 'All-time low',
     evidence: '67% off, the cheapest any roundup lists it',
     source: 'The Shortcut',
-    url: 'https://goto.walmart.com/c/3094630/1398372/16662?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fsearch%3Fq%3DBeats%2BStudio%2BPro',
+    url: 'https://www.walmart.com/search',
     checkedAt: CHECKED_AT,
   },
   {
@@ -68,7 +70,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: 'Sonos rarely discounts its soundbars',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B03ekQyfk',
+    url: 'https://www.amazon.com/Sonos-Beam-Gen-2-Black/dp/B09GPYL7BJ?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=210a977921bae5943071c33de11b287d&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-3724821dd34e22a8&btn_type=ss&btn_ref=srctok-3724821dd34e22a8',
     checkedAt: CHECKED_AT,
   },
   {
@@ -80,7 +82,7 @@ export const deals = [
     verdict: 'All-time low',
     evidence: '68% off doorbuster',
     source: 'The Shortcut',
-    url: 'https://bestbuycreators.7tiv.net/c/3094630/2186093/28102?u=https%3A%2F%2Fwww.bestbuy.com%2Fsite%2F6685580.p%3FskuId%3D6685580',
+    url: 'https://www.bestbuy.com/site/6685580.p?skuId=6685580&irgwc=1&afsrc=1&irclickid=SCc3gWXNKxyZRyER36SmR0ifUkrR1SSNi1yLxU0&ref=388&loc=The%20Shortcut%20LLC%20%28Matt%20Swider%29&mpid=3094630&acampid=',
     checkedAt: CHECKED_AT,
   },
   {
@@ -92,7 +94,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: 'Seen at $1,350 in one roundup; this is the wide-availability price',
     source: 'The Shortcut',
-    url: 'https://bestbuycreators.7tiv.net/c/3094630/2186093/28102?u=https%3A%2F%2Fwww.bestbuy.com%2Fsite%2F6673112.p%3FskuId%3D6673112',
+    url: 'https://www.bestbuy.com/site/6673112.p?skuId=6673112&irgwc=1&afsrc=1&irclickid=xz2RZgXNcxyZW-SyfHz-UR6YUkrR1k2li1yu1k0&ref=388&loc=The%20Shortcut%20LLC%20%28Matt%20Swider%29&mpid=3094630&acampid=',
     checkedAt: CHECKED_AT,
   },
   {
@@ -104,7 +106,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: 'Half price',
     source: 'The Shortcut',
-    url: 'https://goto.walmart.com/c/3094630/1398372/16662?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F20232568012',
+    url: 'https://www.walmart.com/ip/20232568012',
     checkedAt: CHECKED_AT,
   },
   {
@@ -116,7 +118,7 @@ export const deals = [
     verdict: 'Fair price',
     evidence: 'Only 14% off, and Target charges $649 — Amazon is the store to buy it at',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B05l5LaBH',
+    url: 'https://www.amazon.com/Apple-2026-MacBook-13-inch-Laptop/dp/B0GR6BVYS5?crid=2GAUNJALBPKOZ&dib=eyJ2IjoiMSJ9.YeU3G8niAgIoUALlYUhrCQPf8flZiykwzcyhitbrQj5WjhqaZ5OZVdSEB5CBJm-d0pH7r4Jcswzys_O2NJ_of8R_jg_TkucyT4uzJo4UQIWMVqv3pxhL4s9bnTu289iN1optBYh_6kElODjfs2tndEgHjHsdEH-Fj6lWyBFtUfJtOOG9EyFT7Zz0rRnxjYvvDkCluikO9WffV_cBMC52eYqYmhn_TBGtgNoFBFFSM6o.NtzpbhZ-81paYNiuw1seF3cg66Yt2s_WsECeYBSJ4Tk&dib_tag=se&keywords=Mac&qid=1795731348&sprefix=mc%2Caps%2C618&sr=8-1-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&linkCode=sl2&tag=redpie-20&linkId=9d5cb8e5efbeabfade490dd304d8d2b6&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-7ea5713a5857a8e0&btn_type=ss&btn_ref=srctok-7ea5713a5857a8e0',
     checkedAt: CHECKED_AT,
   },
   {
@@ -128,7 +130,7 @@ export const deals = [
     verdict: 'Fair price',
     evidence: 'Useful, not historic',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B0g7WO0sK',
+    url: 'https://www.amazon.com/Anker-Laptop-000mAh-Travel-Essential/dp/B0DCBB2YTR?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=bddc0d993a6fc791bfb875ef631b9cc5&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-35264ecdc251c978&btn_type=ss&btn_ref=srctok-35264ecdc251c978',
     checkedAt: CHECKED_AT,
   },
   {
@@ -152,7 +154,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: '$200 off',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B0h3GC8bX',
+    url: 'https://www.amazon.com/Samsung-Galaxy-Unlocked-Graphite-Battery/dp/B0H7SLXZPB?_encoding=UTF8&pd_rd_i=B0H7SLXZPB&pd_rd_w=0I9sy&content-id=amzn1.sym.ad978ce7-eba0-4622-92b2-24910531fbdb&pf_rd_p=ad978ce7-eba0-4622-92b2-24910531fbdb&pf_rd_r=QRKV629P64WW1GV42KTA&pd_rd_wg=L57W0&pd_rd_r=6add52c7-3c62-4894-a341-e5a4eb9e6892&th=1&linkCode=sl2&tag=redpie-20&linkId=f26bba7f9cf1ecb6ea1784a9b6bf25fc&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-51737bf73a2f8a8e&btn_type=ss&btn_ref=srctok-51737bf73a2f8a8e',
     checkedAt: CHECKED_AT,
   },
   {
@@ -164,7 +166,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: '$350 off',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B02MkuKTj',
+    url: 'https://www.amazon.com/Google-Pixel-Pro-Smartphone-Intelligence/dp/B0H832JH4Z?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=33cd624501e6b608eb0af32c82141460&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-386c1d3ef225a03d&btn_type=ss&btn_ref=srctok-386c1d3ef225a03d',
     checkedAt: CHECKED_AT,
   },
   {
@@ -176,7 +178,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: '$300 off, rare for a current iPhone',
     source: 'The Shortcut',
-    url: 'https://bestbuycreators.7tiv.net/c/3094630/2186093/28102?u=https%3A%2F%2Fwww.bestbuy.com%2Fproduct%2Fapple-iphone-air-256gb-unlocked-space-black%2FJJGCQLRKC2',
+    url: 'https://www.bestbuy.com/product/apple-iphone-air-256gb-unlocked-space-black/JJGCQLRKC2?irgwc=1&afsrc=1&irclickid=z2lXShXNcxyZTtu2yJRHKVw4UkrR1k1Ji1yJ3I0&ref=388&loc=The%20Shortcut%20LLC%20%28Matt%20Swider%29&mpid=3094630&acampid=',
     checkedAt: CHECKED_AT,
   },
   {
@@ -188,7 +190,7 @@ export const deals = [
     verdict: 'Fair price',
     evidence: 'Oura discounts are uncommon but shallow',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B0b3zg1XV',
+    url: 'https://www.amazon.com/Oura-Ring-Tracker-Activity-Compatible/dp/B0GRJVBPH3?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=6bf2e13053b4817270a3a862e4d51cfd&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-2b20ec4c03de69fb&btn_type=ss&btn_ref=srctok-2b20ec4c03de69fb',
     checkedAt: CHECKED_AT,
   },
   {
@@ -200,7 +202,7 @@ export const deals = [
     verdict: 'Fair price',
     evidence: 'Only $50 off, but the bundle is almost never discounted',
     source: 'The Shortcut',
-    url: 'https://goto.walmart.com/c/3094630/1398372/16662?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2FNintendo-Switch-2-Mario-Kart-World-Bundle%2F20865751029',
+    url: 'https://www.walmart.com/ip/Nintendo-Switch-2-Mario-Kart-World-Bundle/20865751029',
     checkedAt: CHECKED_AT,
   },
   {
@@ -212,7 +214,7 @@ export const deals = [
     verdict: 'Routine sale',
     evidence: 'Controllers reach $54 at most big sales',
     source: 'The Shortcut',
-    url: 'https://goto.walmart.com/c/3094630/1398372/16662?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F18248000428',
+    url: 'https://www.walmart.com/ip/18248000428',
     checkedAt: CHECKED_AT,
   },
   {
@@ -236,7 +238,7 @@ export const deals = [
     verdict: 'Fair price',
     evidence: 'Standard holiday pricing',
     source: 'The Shortcut',
-    url: 'https://goto.walmart.com/c/3094630/1398372/16662?veh=aff&sourceid=imp_000011112222333344&u=https%3A%2F%2Fwww.walmart.com%2Fip%2F17134772732',
+    url: 'https://www.walmart.com/ip/17134772732',
     checkedAt: CHECKED_AT,
   },
   {
@@ -260,7 +262,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: '60% off',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B0b7PvIiy',
+    url: 'https://www.amazon.com/Ring-Battery-Doorbell-newest-Built/dp/B0G2D1R15Q?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=310200d05958a516f23991fe52e42aa5&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-4b8c64bfc78c1581&btn_type=ss&btn_ref=srctok-4b8c64bfc78c1581',
     checkedAt: CHECKED_AT,
   },
   {
@@ -272,7 +274,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: '38% off',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B0aeoRdsx',
+    url: 'https://www.amazon.com/Amazon-Echo-Show-11-Vibrant-Full-HD-11-display-Graphite-Amazon/dp/B0DC91H3JK?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=955453712ae7ac701c210bd0ea4dd025&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-2a166074a897d8ed&btn_type=ss&btn_ref=srctok-2a166074a897d8ed',
     checkedAt: CHECKED_AT,
   },
   {
@@ -284,7 +286,7 @@ export const deals = [
     verdict: 'Strong deal',
     evidence: 'Near half price',
     source: 'Redmond Pie',
-    url: 'https://link.amazon/B044HUMcR',
+    url: 'https://www.amazon.com/Instant-Pot-Multi-Use-Programmable-Pressure/dp/B00FLYWNYQ?pf_rd_r=QRKV629P64WW1GV42KTA&pf_rd_p=86fc3c53-d911-4d66-9b12-b03871750108&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&th=1&linkCode=sl2&tag=redpie-20&linkId=92f000f9271da69235c459bb14841a96&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl&ascsubtag=srctok-041e7e810d75bbf3&btn_type=ss&btn_ref=srctok-041e7e810d75bbf3',
     checkedAt: CHECKED_AT,
   },
 ];
@@ -296,6 +298,6 @@ export const otherStorePrices = [
     product: 'MacBook Neo 13in',
     store: 'Target',
     saleCents: 64999,
-    url: 'https://howl.link/link?url=https%3A%2F%2Fwww.target.com%2Fs%3FsearchTerm%3Dmacbook%2Bneo&publisher_slug=theshortcut&article_name=Black%20Friday%20deals',
+    url: 'https://www.target.com/s?searchTerm=macbook+neo&nrtv_cid=4s9fl8td28smo&clkid=97c88016Neb7011f187bf2bf7c46eb661&cpng=PTID3&TCID=AFL-97c88016Neb7011f187bf2bf7c46eb661-376373&afsrc=1&lnm=201333&afid=Howl&ref=tgt_adv_xasd0002',
   },
 ];
