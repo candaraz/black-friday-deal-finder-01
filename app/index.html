@@ -3,13 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deal List</title>
+<title>PRICE CHECK — Black Friday deals, checked by hand</title>
+<meta name="description" content="A short, hand-checked list of Black Friday tech deals with the store link, both prices and the time checked.">
 <link rel="stylesheet" href="style.css">
-<script type="module" src="main.js"></script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-<header><a href="#/">Deal List</a></header>
-<main id="app"></main>
-<footer>Eight Black Friday deals, each with the store, the price and when it was checked.</footer>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Black Friday, checked by hand</p>
+    <h1 class="wordmark">PRICE<span>CHECK</span></h1>
+    <p class="lede">Prices were checked by hand on Nov 28–29, 2026, from roundups published by <strong>The Shortcut</strong> and <strong>Redmond Pie</strong>. Every store link below was followed to the store named on the card.</p>
+    <dl class="stats" aria-label="Board stats">
+      <div><dt>Deals shown</dt><dd id="stat-count">0</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">0</dd></div>
+      <div><dt>Average discount</dt><dd id="stat-avg">0%</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Filter deals">
+    <div class="toolbar-row">
+      <label class="search-field">
+        <span class="field-label">Search</span>
+        <input id="search" type="search" placeholder="AirPods, Best Buy, TVs…" autocomplete="off">
+      </label>
+      <div class="selects">
+        <label><span class="field-label">Store</span><select id="store"></select></label>
+        <label><span class="field-label">Minimum discount</span><select id="min"></select></label>
+        <label><span class="field-label">Sort by</span><select id="sort"></select></label>
+      </div>
+    </div>
+    <div id="chips" class="chips" role="group" aria-label="Category"></div>
+    <p id="count" class="count" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="results" aria-label="Deals">
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="compare" class="compare" aria-label="Same product, other stores" hidden>
+    <h2>Same product, other stores</h2>
+    <p class="compare-note">Where a product turned up at more than one store, both prices sit side by side. The cheapest is marked.</p>
+    <div id="compare-list" class="compare-list"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Prices change, and these were read from The Shortcut and Redmond Pie at the check times on each card — not re-read afterwards. A deal with no store link in either roundup was left out rather than guessed at.</p>
+</footer>
 </body>
 </html>
